@@ -824,7 +824,7 @@ html,body{height:100%;background:var(--off-white);color:var(--text);font-family:
       </div>
       <div class="bid-card"><div class="bid-lbl">Aktuelles Höchstgebot</div><div class="bid-amount" id="curBid">---</div><div class="bid-anon" id="curBy">Noch kein Gebot</div></div>
       <div class="my-status-card none" id="myStatusBox"><div class="msc-lbl" id="myStatusLbl">Mein letztes Gebot</div><div class="msc-val" id="myStatusVal">---</div><div class="msc-info" id="myStatusInfo"></div></div>
-      <div id="wonBadge">Höchstgebot – Auftragsbestätigung folgt in der Regel innerhalb von 24 Stunden</div>
+      <div id="wonBadge">Höchstgebot – finale Kaufbestätigung folgt innerhalb von 48 Stunden</div>
       <div class="bmsg" id="bidMsg"></div>
       <div class="bid-form">
         <div class="ph">Gebot abgeben</div>
@@ -2075,7 +2075,7 @@ async function endAuction() {
   var myName = cProfile ? cProfile.display_name : (cUser ? cUser.email : '');
   if (aData && scLeads(aData)) {
     document.getElementById('wonBadge').style.display = 'block';
-    await addNotification(cUser.id, 'ERSTEIGERT', L('Höchstgebot abgegeben: ','Highest bid placed: ','Złożono najwyższą ofertę: ') + (aData.vehicle_name || '') + ' - ' + fmtEur(aData.current_bid || 0) + L('. Auftragsbestätigung folgt in der Regel innerhalb von 24 Stunden.','. Order confirmation usually follows within 24 hours.','. Potwierdzenie zamówienia zwykle w ciągu 24 godzin.'), aData.id);
+    await addNotification(cUser.id, 'ERSTEIGERT', L('Höchstgebot abgegeben: ','Highest bid placed: ','Złożono najwyższą ofertę: ') + (aData.vehicle_name || '') + ' - ' + fmtEur(aData.current_bid || 0) + L('. Finale Kaufbestätigung folgt innerhalb von 48 Stunden.','. Final purchase confirmation follows within 48 hours.','. Ostateczne potwierdzenie zakupu w ciągu 48 godzin.'), aData.id);
   }
 }
 
@@ -3232,7 +3232,7 @@ setInterval(function() {
     ["Aktuelles Höchstgebot", "Current highest bid", "Aktualna najwyższa oferta"],
     ["Noch kein Gebot", "No bid yet", "Jeszcze brak oferty"],
     ["Mein letztes Gebot", "My last bid", "Moja ostatnia oferta"],
-    ["Höchstgebot – Auftragsbestätigung folgt in der Regel innerhalb von 24 Stunden", "Highest bid – order confirmation usually follows within 24 hours", "Najwyższa oferta – potwierdzenie zamówienia zwykle w ciągu 24 godzin"],
+    ["Höchstgebot – finale Kaufbestätigung folgt innerhalb von 48 Stunden", "Highest bid – final purchase confirmation follows within 48 hours", "Najwyższa oferta – ostateczne potwierdzenie zakupu w ciągu 48 godzin"],
     ["Gebot abgeben", "Place bid", "Złóż ofertę"],
     ["Betrag in EUR", "Amount in EUR", "Kwota w EUR"],
     ["Bieten", "Bid", "Licytuj"],
