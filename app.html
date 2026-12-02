@@ -20,6 +20,13 @@
 @font-face{font-family:'Inter';font-style:normal;font-weight:600;font-display:swap;src:url('fonts/inter-600.woff2') format('woff2')}
 @font-face{font-family:'DM Mono';font-style:normal;font-weight:400;font-display:swap;src:url('fonts/dm-mono-regular.woff2') format('woff2')}
 @font-face{font-family:'DM Mono';font-style:normal;font-weight:500;font-display:swap;src:url('fonts/dm-mono-500.woff2') format('woff2')}
+/* Polnische Sonderzeichen (Latin Extended) – Ergaenzung Dez. 2026 */
+@font-face{font-family:'Inter';font-style:normal;font-weight:300;font-display:swap;src:url('fonts/inter-latin-ext-300.woff2') format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Inter';font-style:normal;font-weight:400;font-display:swap;src:url('fonts/inter-latin-ext-400.woff2') format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Inter';font-style:normal;font-weight:500;font-display:swap;src:url('fonts/inter-latin-ext-500.woff2') format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Inter';font-style:normal;font-weight:600;font-display:swap;src:url('fonts/inter-latin-ext-600.woff2') format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'DM Mono';font-style:normal;font-weight:400;font-display:swap;src:url('fonts/dm-mono-latin-ext-400.woff2') format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'DM Mono';font-style:normal;font-weight:500;font-display:swap;src:url('fonts/dm-mono-latin-ext-500.woff2') format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
 </style>
 <script src="supabase-js.js">
 
@@ -610,16 +617,16 @@ html,body{height:100%;background:var(--off-white);color:var(--text);font-family:
   <div class="auth-card">
     <div class="auth-card-logo"><img src="logo.png" alt="Safety Car"></div>
     <div class="auth-title">Konto erstellen</div>
-    <div class="auth-desc">Einmalig registrieren – dauerhafter Zugang zu allen Auktionen.</div>
+    <div class="auth-desc">Einmalig registrieren – nach Prüfung und Freigabe Zugang zu allen Auktionen.</div>
     <div class="fi"><label>Sprache</label><select id="su_lang" onchange="if(window.scSetLang) window.scSetLang(this.value)" style="width:100%;padding:11px 14px;border:0.5px solid var(--border2);border-radius:var(--radius);font-family:inherit;font-size:14px;background:var(--white);color:var(--text)"><option value="de">Deutsch</option><option value="en">Englisch</option><option value="pl">Polnisch</option></select></div>
     <div class="fi"><label>Ansprechpartner (Vor- &amp; Zuname)</label><input type="text" id="su_contact" placeholder="Ansprechpartner (Vor- &amp; Zuname)" autocomplete="name"></div>
     <div class="fi"><label>Name Ihres Unternehmens</label><input type="text" id="su_name" placeholder="Name Ihres Unternehmens" autocomplete="organization"></div>
     <div class="fi"><label>E-Mail-Adresse</label><input type="email" id="su_email" placeholder="E-Mail-Adresse" autocomplete="email"></div>
     <div class="fi"><label>E-Mail-Adresse bestätigen</label><input type="email" id="su_email2" placeholder="E-Mail-Adresse wiederholen" autocomplete="off"></div>
     <div class="fi"><label>Telefonnummer</label><input type="tel" id="su_phone" placeholder="Telefonnummer" autocomplete="tel"></div>
-    <div class="fi"><label>Passwort</label><div class="pw-wrap"><input type="password" id="su_pw" placeholder="Passwort" autocomplete="new-password"><button type="button" class="pw-toggle" onclick="togglePw('su_pw',this)"><svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button></div><div class="pwhint">Min. 8 Zeichen empfohlen</div></div>
+    <div class="fi"><label>Passwort</label><div class="pw-wrap"><input type="password" id="su_pw" placeholder="Passwort" autocomplete="new-password"><button type="button" class="pw-toggle" onclick="togglePw('su_pw',this)"><svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button></div><div class="pwhint">Mindestens 8 Zeichen</div></div>
     <div class="fi"><label>Passwort bestätigen</label><div class="pw-wrap"><input type="password" id="su_pw2" placeholder="Passwort bestätigen"><button type="button" class="pw-toggle" onclick="togglePw('su_pw2',this)"><svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button></div></div>
-    <div class="fi"><div class="fi-check"><input type="checkbox" id="su_dsgvo"><label for="su_dsgvo" style="font-size:12px;line-height:1.5">Hiermit stimme ich der Verarbeitung meiner Daten gemäß der Datenschutzerklärung zu. Die Datenschutzerklärung lässt sich aus dem Footer der Webseite entnehmen.</label></div></div>
+    <div class="fi"><div class="fi-check"><input type="checkbox" id="su_dsgvo"><label for="su_dsgvo" id="su_dsgvo_lbl" style="font-size:12px;line-height:1.5">Ich akzeptiere die <a href="agb.html" target="_blank" rel="noopener" style="color:var(--red);text-decoration:underline">AGB</a> von Safety Car und habe die <a href="datenschutz.html" target="_blank" rel="noopener" style="color:var(--red);text-decoration:underline">Datenschutzerklärung</a> gelesen.</label></div></div>
     <button class="btn-primary" id="suBtn" onclick="doSignup()">Jetzt registrieren</button>
     <div class="aerr" id="suErr"></div><div class="aok" id="suOk"></div>
     <div class="auth-switch">Bereits registriert? <a onclick="showLogin()">Einloggen</a></div>
@@ -824,7 +831,7 @@ html,body{height:100%;background:var(--off-white);color:var(--text);font-family:
       </div>
       <div class="bid-card"><div class="bid-lbl">Aktuelles Höchstgebot</div><div class="bid-amount" id="curBid">---</div><div class="bid-anon" id="curBy">Noch kein Gebot</div></div>
       <div class="my-status-card none" id="myStatusBox"><div class="msc-lbl" id="myStatusLbl">Mein letztes Gebot</div><div class="msc-val" id="myStatusVal">---</div><div class="msc-info" id="myStatusInfo"></div></div>
-      <div id="wonBadge">Höchstgebot – finale Kaufbestätigung folgt innerhalb von 48 Stunden</div>
+      <div id="wonBadge">Höchstgebot – wir melden uns innerhalb von 24 Stunden (Samstag: bis Montag 20 Uhr)</div>
       <div class="bmsg" id="bidMsg"></div>
       <div class="bid-form">
         <div class="ph">Gebot abgeben</div>
@@ -868,7 +875,7 @@ html,body{height:100%;background:var(--off-white);color:var(--text);font-family:
           <div class="aff"><label>Marke</label><input type="text" id="aName" placeholder="Marke / Modell"></div>
           <div class="aff"><label>Untertitel</label><input type="text" id="aSub" placeholder="Baujahr / Laufleistung"></div>
           <div class="aff-row"><div class="aff"><label>Startgebot (EUR)</label><input type="number" id="aStart" placeholder="100000"></div><div class="aff"><label>Min. Erhöhung (EUR)</label><input type="number" id="aInc" placeholder="500"></div></div>
-          <div class="aff"><label>Anti-Sniping (Sekunden)</label><input type="number" id="aSnipe" placeholder="15" value="15"></div>
+          <div class="aff"><label>Anti-Sniping (Sekunden)</label><input type="number" id="aSnipe" placeholder="60" value="60"></div>
           <div class="aff"><label>Fahrzeugfotos (mehrere möglich, erstes = Hauptbild)</label>
             <input type="file" id="aPhotoFile" accept="image/jpeg,image/png,image/webp" multiple style="display:none" onchange="handlePhotoUpload(this.files)">
             <button type="button" onclick="document.getElementById('aPhotoFile').click()" style="width:100%;padding:14px;border:1.5px dashed var(--border2);border-radius:var(--radius);background:var(--off-white);cursor:pointer;font-family:inherit;font-size:13px;color:var(--text2);display:flex;align-items:center;justify-content:center;gap:8px" onmouseover="this.style.borderColor='var(--red)'" onmouseout="this.style.borderColor='var(--border2)'">
@@ -1221,6 +1228,67 @@ async function init() {
   scShowVerifyNotice();
 }
 
+// ── AGB-Bestätigung für bereits registrierte Händler (Dez. 2026) ─────────────
+// Nicht blockierend: Bieten bleibt immer möglich. Das Fenster erscheint nur, wenn die
+// Datenbank die AGB-Felder kennt und die gespeicherte Fassung nicht der aktuellen entspricht.
+var SC_AGB_VERSION = '2026-11-26';
+function scFillAgbLabel() {
+  var lb = document.getElementById('su_dsgvo_lbl'); if (!lb) return;
+  var st = 'color:var(--red);text-decoration:underline';
+  lb.innerHTML = L('Ich akzeptiere die ', 'I accept the ', 'Akceptuję ') +
+    '<a href="agb.html" target="_blank" rel="noopener" style="' + st + '">' + L('AGB', 'Terms and Conditions', 'OWH') + '</a>' +
+    L(' von Safety Car und habe die ', ' of Safety Car and have read the ', ' Safety Car i zapoznałem(-am) się z ') +
+    '<a href="datenschutz.html" target="_blank" rel="noopener" style="' + st + '">' + L('Datenschutzerklärung', 'privacy policy', 'polityką prywatności') + '</a>' +
+    L(' gelesen.', '.', '.');
+}
+function scCheckAgb() {
+  try {
+    if (!cUser || !cProfile) return;
+    if (!Object.prototype.hasOwnProperty.call(cProfile, 'agb_version')) return;
+    if (cProfile.agb_version === SC_AGB_VERSION || cProfile.approved === false) return;
+    try { if (sessionStorage.getItem('sc_agb_later') === SC_AGB_VERSION) return; } catch (e) {}
+    if (document.getElementById('scAgbModal')) return;
+    var ov = document.createElement('div');
+    ov.id = 'scAgbModal';
+    ov.setAttribute('style', 'position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:10050;display:flex;align-items:center;justify-content:center;padding:20px');
+    ov.innerHTML = '<div style="background:var(--white,#fff);border-radius:12px;max-width:440px;width:100%;padding:26px 24px;box-shadow:0 10px 40px rgba(0,0,0,.25);font-family:inherit">' +
+      '<div style="font-size:18px;font-weight:600;margin-bottom:10px;color:var(--text,#111)">' + L('Unsere AGB bestätigen', 'Confirm our terms', 'Potwierdzenie naszych OWH') + '</div>' +
+      '<div style="font-size:13px;line-height:1.6;color:var(--text2,#444);margin-bottom:14px">' +
+        L('Unsere Allgemeinen Geschäftsbedingungen wurden an die Händlervereinbarung angepasst (Stand 26. November 2026). Bitte bestätigen Sie diese einmalig. Das Bieten ist davon unabhängig weiterhin möglich.',
+          'Our general terms and conditions have been aligned with the dealer agreement (as of 26 November 2026). Please confirm them once. Bidding remains possible regardless.',
+          'Nasze Ogólne Warunki Handlowe zostały dostosowane do umowy dealerskiej (stan na 26 listopada 2026). Prosimy o jednorazowe potwierdzenie. Licytowanie pozostaje możliwe niezależnie od tego.') +
+      '</div>' +
+      '<div style="margin-bottom:18px"><a href="agb.html" target="_blank" rel="noopener" style="color:var(--red,#B00000);font-size:13px;font-weight:600;text-decoration:underline">' + L('AGB lesen', 'Read the terms', 'Przeczytaj OWH') + '</a></div>' +
+      '<div id="scAgbMsg" style="font-size:12px;color:#B00000;margin-bottom:10px;min-height:0"></div>' +
+      '<div style="display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap">' +
+        '<button type="button" onclick="scAgbLater()" style="background:none;border:1px solid var(--border2,#ccc);border-radius:8px;padding:10px 16px;font-size:13px;cursor:pointer;font-family:inherit;color:var(--text,#111)">' + L('Später', 'Later', 'Później') + '</button>' +
+        '<button type="button" id="scAgbOk" onclick="scAcceptAgb(this)" style="background:var(--red,#B00000);border:none;border-radius:8px;padding:10px 16px;font-size:13px;cursor:pointer;font-family:inherit;color:#fff;font-weight:600">' + L('AGB akzeptieren', 'Accept terms', 'Akceptuję OWH') + '</button>' +
+      '</div></div>';
+    document.body.appendChild(ov);
+  } catch (e) { console.error('AGB-Hinweis:', e); }
+}
+function scAgbLater() {
+  try { sessionStorage.setItem('sc_agb_later', SC_AGB_VERSION); } catch (e) {}
+  var m = document.getElementById('scAgbModal'); if (m) m.remove();
+}
+async function scAcceptAgb(btn) {
+  var msg = document.getElementById('scAgbMsg');
+  if (btn) btn.disabled = true;
+  try {
+    var s1 = await sb.auth.getSession(); var tok = s1.data.session ? s1.data.session.access_token : null;
+    var r = await fetch(BACKEND_URL + '/api/account/accept-agb', { method: 'POST', headers: {'Authorization': 'Bearer ' + tok} });
+    if (r.ok) {
+      if (cProfile) { cProfile.agb_version = SC_AGB_VERSION; cProfile.agb_accepted_at = new Date().toISOString(); }
+      var m = document.getElementById('scAgbModal'); if (m) m.remove();
+      return;
+    }
+    if (msg) msg.textContent = L('Speichern im Moment nicht möglich – bitte später erneut versuchen.', 'Saving is not possible right now – please try again later.', 'Zapisanie nie jest teraz możliwe – prosimy spróbować później.');
+  } catch (e) {
+    if (msg) msg.textContent = L('Verbindungsfehler – bitte später erneut versuchen.', 'Connection error – please try again later.', 'Błąd połączenia – prosimy spróbować później.');
+  }
+  if (btn) btn.disabled = false;
+}
+
 async function loadProfile() {
   if (!cUser) return;
   try {
@@ -1238,6 +1306,7 @@ async function loadProfile() {
       }
     } catch(e) {}
   } catch(e) { console.error('Profile error:', e); }
+  try { setTimeout(scCheckAgb, 900); } catch(e) {}
 }
 
 async function loadAllAuctions() {
@@ -1556,13 +1625,13 @@ async function doSignup() {
   if (!phone) { errEl.textContent = 'Bitte Telefonnummer eingeben.'; return; }
   if (pw.length < 8) { errEl.textContent = 'Passwort mindestens 8 Zeichen.'; return; }
   if (pw !== pw2) { errEl.textContent = 'Passwörter stimmen nicht überein.'; return; }
-  if (!document.getElementById('su_dsgvo').checked) { errEl.textContent = 'Bitte Datenschutzerklärung akzeptieren.'; return; }
+  if (!document.getElementById('su_dsgvo').checked) { errEl.textContent = 'Bitte AGB und Datenschutzerklärung akzeptieren.'; return; }
   var btn = document.getElementById('suBtn'); btn.disabled = true; btn.textContent = 'BITTE WARTEN...';
   try {
     var regRes = await fetch(BACKEND_URL + '/api/auth/register', {
       method: 'POST',
       headers: {'Content-Type': 'application/json'},
-      body: JSON.stringify({email: email, password: pw, name: name, contact_name: contact, phone: phone, dsgvo: 'true', language: (document.getElementById('su_lang') ? document.getElementById('su_lang').value : 'de')})
+      body: JSON.stringify({email: email, password: pw, name: name, contact_name: contact, phone: phone, dsgvo: 'true', agb: 'true', language: (document.getElementById('su_lang') ? document.getElementById('su_lang').value : 'de')})
     });
     var regData = await regRes.json();
     if (!regRes.ok) { errEl.textContent = regData.error || 'Registrierung fehlgeschlagen.'; btn.disabled = false; btn.textContent = 'Jetzt registrieren'; return; }
@@ -2075,7 +2144,7 @@ async function endAuction() {
   var myName = cProfile ? cProfile.display_name : (cUser ? cUser.email : '');
   if (aData && scLeads(aData)) {
     document.getElementById('wonBadge').style.display = 'block';
-    await addNotification(cUser.id, 'ERSTEIGERT', L('Höchstgebot abgegeben: ','Highest bid placed: ','Złożono najwyższą ofertę: ') + (aData.vehicle_name || '') + ' - ' + fmtEur(aData.current_bid || 0) + L('. Finale Kaufbestätigung folgt innerhalb von 48 Stunden.','. Final purchase confirmation follows within 48 hours.','. Ostateczne potwierdzenie zakupu w ciągu 48 godzin.'), aData.id);
+    await addNotification(cUser.id, 'ERSTEIGERT', L('Höchstgebot abgegeben: ','Highest bid placed: ','Złożono najwyższą ofertę: ') + (aData.vehicle_name || '') + ' - ' + fmtEur(aData.current_bid || 0) + L('. Wir melden uns innerhalb von 24 Stunden (bei Samstagsauktionen bis Montag 20:00 Uhr).','. We will get back to you within 24 hours (for Saturday auctions by Monday 20:00).','. Odezwiemy się w ciągu 24 godzin (w przypadku aukcji sobotnich do poniedziałku do godz. 20:00).'), aData.id);
   }
 }
 
@@ -2515,7 +2584,7 @@ function newAuction() {
   var us = document.getElementById('uploadStatus'); if (us) us.textContent = '';
   var ps = document.getElementById('pdfUploadStatus'); if (ps) ps.textContent = '';
   document.getElementById('aInc').value = 500;
-  document.getElementById('aSnipe').value = 15;
+  document.getElementById('aSnipe').value = 60;
 
   // Fortlaufenden SC-Code automatisch vorgeben (nächste freie Nummer)
   var codeEl = document.getElementById('aCode');
@@ -2590,7 +2659,7 @@ async function loadAdminUsers() {
         (u.phone ? '<div style="font-size:12px;color:var(--text3);margin-bottom:2px">📞 ' + esc(u.phone) + '</div>' : '') +
         (u.email ? '<div style="font-size:12px;color:var(--text3);margin-bottom:6px">✉️ ' + esc(u.email) + ' ' + (u.email_verified_at ? '<span style="color:#3B7A1A;font-weight:600">✓ bestätigt</span>' : '<span style="color:#8A6D1B;font-weight:600">⏳ nicht bestätigt</span>') + '</div>' : '') +
         '<div style="margin:6px 0">' + statusBadge + '</div>' +
-        '<div class="user-card-stats"><div class="user-stat">Gebote: <span>' + (u.bid_count || 0) + '</span></div></div>' +
+        '<div class="user-card-stats"><div class="user-stat">Gebote: <span>' + (u.bid_count || 0) + '</span></div>' + (Object.prototype.hasOwnProperty.call(u, 'agb_version') ? '<div class="user-stat">AGB: <span>' + (u.agb_accepted_at ? '✓ ' + new Date(u.agb_accepted_at).toLocaleDateString('de-DE') : 'noch nicht bestätigt') + '</span></div>' : '') + '</div>' +
         '<div style="margin-top:8px;font-size:12px;color:var(--text3);display:flex;align-items:center;gap:6px">E-Mail-Sprache: <select onchange="setUserLanguage(\'' + u.id + '\',this.value)" style="font-family:inherit;font-size:12px;padding:3px 6px;border:0.5px solid var(--border2);border-radius:6px;background:var(--white);color:var(--text)"><option value="de"' + (u.language !== 'en' && u.language !== 'pl' ? ' selected' : '') + '>Deutsch</option><option value="en"' + (u.language === 'en' ? ' selected' : '') + '>Englisch</option><option value="pl"' + (u.language === 'pl' ? ' selected' : '') + '>Polnisch</option></select></div>' +
         '<div style="display:flex;flex-wrap:wrap;gap:4px;margin-top:4px">' + actionBtn + deleteBtn + '</div>';
       container.appendChild(card);
@@ -2791,7 +2860,7 @@ async function saveAuction(status) {
   var lot = (aData && aData.lot_number) ? aData.lot_number : '';
   var start = parseFloat(document.getElementById('aStart').value) || 0;
   var inc = parseFloat(document.getElementById('aInc').value) || 500;
-  var snipe = parseInt(document.getElementById('aSnipe').value) || 15;
+  var snipe = parseInt(document.getElementById('aSnipe').value) || 60;
   var dur = parseInt(document.getElementById('aDur').value);
   var _sched = null, _sendStatus = status;
   if (status === 'published' && !(aData && aData.status && aData.status !== 'draft' && aData.status !== 'scheduled')) {
@@ -3039,7 +3108,7 @@ setInterval(function() {
       <div style="font-size:32px;font-weight:700;color:var(--red);text-align:center;margin-bottom:8px" id="bidConfirmAmount">EUR 0</div>
       <div id="bidSelfWarn" style="display:none;background:#FFF7E6;border:1px solid #F5C26B;color:#7A4B00;border-radius:10px;padding:12px 14px;font-size:13px;line-height:1.5;margin:4px 0 16px"></div>
       <div id="bidJumpWarn" style="display:none;background:#FDECEC;border:1px solid #E5A3A3;color:#8A1C1C;border-radius:10px;padding:12px 14px;font-size:13px;line-height:1.5;margin:4px 0 16px"></div>
-      <div style="font-size:12px;color:var(--text3);text-align:center;margin-bottom:24px;line-height:1.5">Mit der Bestätigung geben Sie ein rechtlich verbindliches Gebot ab. Ein abgegebenes Gebot kann nicht zurückgenommen werden.</div>
+      <div style="font-size:12px;color:var(--text3);text-align:center;margin-bottom:24px;line-height:1.5">Mit der Bestätigung geben Sie ein rechtlich verbindliches Gebot ab. Ein abgegebenes Gebot kann nicht zurückgenommen werden.<br>Zzgl. Überführungspauschale von 150,- € je Fahrzeug. Es gelten unsere AGB und die Händlervereinbarung.</div>
       <div style="display:flex;gap:10px">
         <button onclick="cancelBidConfirm()" style="flex:1;background:var(--white);border:1.5px solid var(--border2);color:var(--text2);padding:13px;border-radius:10px;font-size:14px;font-weight:600;cursor:pointer;font-family:inherit">Abbrechen</button>
         <button onclick="confirmBidSubmit()" style="flex:1.4;background:var(--red);border:none;color:#fff;padding:13px;border-radius:10px;font-size:14px;font-weight:700;cursor:pointer;font-family:inherit">Verbindlich bieten</button>
@@ -3162,7 +3231,7 @@ setInterval(function() {
     ["Registrieren", "Register", "Zarejestruj się"],
     ["Passwort zurücksetzen", "Reset password", "Zresetuj hasło"],
     ["Konto erstellen", "Create account", "Utwórz konto"],
-    ["Einmalig registrieren – dauerhafter Zugang zu allen Auktionen.", "Register once – permanent access to all auctions.", "Jednorazowa rejestracja – stały dostęp do wszystkich aukcji."],
+    ["Einmalig registrieren – nach Prüfung und Freigabe Zugang zu allen Auktionen.", "Register once – access to all auctions after review and approval.", "Jednorazowa rejestracja – dostęp do wszystkich aukcji po weryfikacji i zatwierdzeniu."],
     ["Ansprechpartner (Vor- & Zuname)", "Contact person (first & last name)", "Osoba kontaktowa (imię i nazwisko)"],
     ["Name Ihres Unternehmens", "Company name", "Nazwa firmy"],
     ["Telefonnummer", "Phone number", "Numer telefonu"],
@@ -3232,7 +3301,7 @@ setInterval(function() {
     ["Aktuelles Höchstgebot", "Current highest bid", "Aktualna najwyższa oferta"],
     ["Noch kein Gebot", "No bid yet", "Jeszcze brak oferty"],
     ["Mein letztes Gebot", "My last bid", "Moja ostatnia oferta"],
-    ["Höchstgebot – finale Kaufbestätigung folgt innerhalb von 48 Stunden", "Highest bid – final purchase confirmation follows within 48 hours", "Najwyższa oferta – ostateczne potwierdzenie zakupu w ciągu 48 godzin"],
+    ["Höchstgebot – wir melden uns innerhalb von 24 Stunden (Samstag: bis Montag 20 Uhr)", "Highest bid – we will get back to you within 24 hours (Saturday: by Monday 8 pm)", "Najwyższa oferta – odezwiemy się w ciągu 24 godzin (sobota: do poniedziałku 20:00)"],
     ["Gebot abgeben", "Place bid", "Złóż ofertę"],
     ["Betrag in EUR", "Amount in EUR", "Kwota w EUR"],
     ["Bieten", "Bid", "Licytuj"],
@@ -3243,6 +3312,7 @@ setInterval(function() {
     ["Verbindliches Angebot", "Binding offer", "Wiążąca oferta"],
     ["in Höhe von:", "in the amount of:", "w wysokości:"],
     ["Mit der Bestätigung geben Sie ein rechtlich verbindliches Gebot ab. Ein abgegebenes Gebot kann nicht zurückgenommen werden.", "By confirming, you place a legally binding bid. A submitted bid cannot be withdrawn.", "Potwierdzając, składają Państwo prawnie wiążącą ofertę. Złożonej oferty nie można wycofać."],
+    ["Zzgl. Überführungspauschale von 150,- € je Fahrzeug. Es gelten unsere AGB und die Händlervereinbarung.", "Plus a transfer fee of EUR 150 per vehicle. Our terms and conditions and the dealer agreement apply.", "Plus ryczałt za przewóz w wysokości 150 EUR za pojazd. Obowiązują nasze OWH oraz umowa dealerska."],
     ["Abbrechen", "Cancel", "Anuluj"],
     ["Verbindlich bieten", "Place binding bid", "Złóż wiążącą ofertę"],
     ["Profil-Einstellungen", "Profile settings", "Ustawienia profilu"],
@@ -3265,7 +3335,7 @@ setInterval(function() {
     ["Bitte Ansprechpartner eingeben.", "Please enter a contact person.", "Prosimy podać osobę kontaktową."],
     ["Bitte Telefonnummer eingeben.", "Please enter a phone number.", "Prosimy podać numer telefonu."],
     ["Passwörter stimmen nicht überein.", "Passwords do not match.", "Hasła nie są zgodne."],
-    ["Bitte Datenschutzerklärung akzeptieren.", "Please accept the privacy policy.", "Prosimy zaakceptować politykę prywatności."],
+    ["Bitte AGB und Datenschutzerklärung akzeptieren.", "Please accept the terms and conditions and the privacy policy.", "Prosimy zaakceptować OWH i politykę prywatności."],
     ["Registrierung erhalten! Ihr Zugang wird geprüft. Bitte loggen Sie sich nach der Freigabe ein.", "Registration received! Your access is being reviewed. Please log in after approval.", "Rejestracja przyjęta! Dostęp jest weryfikowany. Prosimy zalogować się po zatwierdzeniu."],
     ["Registrierung erhalten! Ihr Zugang wird geprüft.", "Registration received! Your access is being reviewed.", "Rejestracja przyjęta! Dostęp jest weryfikowany."],
     ["Registrierung fehlgeschlagen.", "Registration failed.", "Rejestracja nie powiodła się."],
@@ -3381,6 +3451,7 @@ setInterval(function() {
   window.L=function(de,en,pl){ var l=window.SC_LANG; if(l==='en') return en; if(l==='pl') return (pl!==undefined&&pl!=='')?pl:en; return de; };
 
   window.SC_refreshDynamic=function(){
+    try{ if(typeof window.scFillAgbLabel==='function') window.scFillAgbLabel(); }catch(e){}
     try{
       if(typeof aData!=='undefined' && aData){
         var ln=document.getElementById('lotNum');
